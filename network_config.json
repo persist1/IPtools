@@ -1,0 +1,163 @@
+{
+    "version": "1.1",
+    "description": "网络与MAC配置文件 - 可根据不同银行需求修改。registry_index和interface_name可留空，程序会自动根据name查找",
+    "network_adapters": [
+        {
+            "id": "realtek_eth",
+            "name": "Realtek PCIe GbE Family Controller",
+            "display_name": "有线网卡(Realtek)",
+            "registry_index": "",
+            "interface_name": ""
+        },
+        {
+            "id": "mediatek_wifi",
+            "name": "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+            "display_name": "无线网卡(MediaTek)",
+            "registry_index": "",
+            "interface_name": ""
+        }
+    ],
+    "profiles": [
+        {
+            "id": "cgb",
+            "name": "广发银行",
+            "description": "广发银行网络配置",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "static",
+            "ip_address": "22.96.1.247",
+            "subnet_mask": "255.255.255.0",
+            "gateway": "22.96.1.1",
+            "dns_primary": "10.2.4.15",
+            "dns_secondary": "10.2.4.16",
+            "mac_address": "00E26914D135",
+            "change_mac": true
+        },
+        {
+            "id": "icbc",
+            "name": "工商银行",
+            "description": "工商银行网络配置",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "static",
+            "ip_address": "115.4.93.215",
+            "subnet_mask": "255.255.255.0",
+            "gateway": "115.4.93.254",
+            "dns_primary": "83.32.145.2",
+            "dns_secondary": "83.32.241.1",
+            "mac_address": "9880BB10E09D",
+            "change_mac": true
+        },
+        {
+            "id": "gdnx_d302",
+            "name": "农信-散云柜D302",
+            "description": "农信散云柜D302设备",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "dhcp",
+            "ip_address": "",
+            "subnet_mask": "",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "48210B2B6F36",
+            "change_mac": true
+        },
+        {
+            "id": "gdnx_d274",
+            "name": "农信-超柜D274",
+            "description": "农信超柜D274设备",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "dhcp",
+            "ip_address": "",
+            "subnet_mask": "",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "000732310350",
+            "change_mac": true
+        },
+        {
+            "id": "gdnx_d259",
+            "name": "农信-散云柜D259",
+            "description": "农信散云柜D259设备",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "dhcp",
+            "ip_address": "",
+            "subnet_mask": "",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "00E046A42B63",
+            "change_mac": true
+        },
+        {
+            "id": "gdnx_d284",
+            "name": "农信-恒银D284",
+            "description": "农信恒银D284设备",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "dhcp",
+            "ip_address": "",
+            "subnet_mask": "",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "00E046A306B3",
+            "change_mac": true
+        },
+        {
+            "id": "printer_179",
+            "name": "打印机IP-179",
+            "description": "连接打印机配置 179.254.1.166",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "static",
+            "ip_address": "179.254.1.166",
+            "subnet_mask": "255.255.255.0",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "",
+            "change_mac": false
+        },
+        {
+            "id": "printer_189",
+            "name": "打印机IP-189",
+            "description": "连接打印机配置 189.254.1.166",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "static",
+            "ip_address": "189.254.1.166",
+            "subnet_mask": "255.255.255.0",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "",
+            "change_mac": false
+        },
+        {
+            "id": "printer_169",
+            "name": "打印机IP-169",
+            "description": "连接打印机配置 169.254.1.166",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "static",
+            "ip_address": "169.254.1.166",
+            "subnet_mask": "255.255.255.0",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "",
+            "change_mac": false
+        },
+        {
+            "id": "dhcp_auto",
+            "name": "自动获取IP(DHCP)",
+            "description": "自动获取IP地址",
+            "adapter_id": "realtek_eth",
+            "ip_mode": "dhcp",
+            "ip_address": "",
+            "subnet_mask": "",
+            "gateway": "",
+            "dns_primary": "",
+            "dns_secondary": "",
+            "mac_address": "",
+            "change_mac": false
+        }
+    ],
+    "registry_path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e972-e325-11ce-bfc1-08002be10318}"
+}

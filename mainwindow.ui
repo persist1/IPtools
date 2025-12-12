@@ -7,13 +7,13 @@
     <x>0</x>
     <y>0</y>
     <width>1200</width>
-    <height>1000</height>
+    <height>1200</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>1000</width>
-    <height>700</height>
+    <width>800</width>
+    <height>600</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -102,14 +102,14 @@
            <item>
             <widget class="QLabel" name="label_3">
              <property name="text">
-              <string>进程名/PID:</string>
+              <string>进程/端口:</string>
              </property>
             </widget>
            </item>
            <item>
             <widget class="QLineEdit" name="lineEditProcess">
              <property name="placeholderText">
-              <string>请输入进程名称或PID，例如: chrome.exe 或 1234</string>
+              <string>请输入进程名称、PID或端口，例如: chrome.exe 或 1234 或 :8080 或 port:80</string>
              </property>
             </widget>
            </item>
@@ -297,6 +297,67 @@
               </widget>
              </item>
              <item>
+              <widget class="QLabel" name="labelRiskSource">
+               <property name="text">
+                <string>风控数据源:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboRiskSource">
+               <property name="minimumSize">
+                <size>
+                 <width>180</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="toolTip">
+                <string>选择IP风控评估数据源</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>ping0.cc (推荐)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ProxyCheck.io</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AbuseIPDB (需API Key+OpenSSL)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IP-API (代理检测)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>多源聚合</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnConfigApiKey">
+               <property name="minimumSize">
+                <size>
+                 <width>100</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>配置API Key</string>
+               </property>
+               <property name="toolTip">
+                <string>配置AbuseIPDB等需要API Key的数据源</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <spacer name="horizontalSpacer">
                <property name="orientation">
                 <enum>Qt::Horizontal</enum>
@@ -316,7 +377,7 @@
              <property name="minimumSize">
               <size>
                <width>0</width>
-               <height>280</height>
+               <height>390</height>
               </size>
              </property>
              <property name="readOnly">
@@ -372,6 +433,430 @@
             </widget>
            </item>
           </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabNetworkMac">
+       <attribute name="title">
+        <string>网络与MAC</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_10">
+        <item>
+         <widget class="QGroupBox" name="groupBoxProfile">
+          <property name="title">
+           <string>配置方案</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_6">
+           <item>
+            <widget class="QLabel" name="labelProfile">
+             <property name="text">
+              <string>选择方案:</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="comboProfile">
+             <property name="minimumSize">
+              <size>
+               <width>200</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>选择预设的网络配置方案</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnApplyProfile">
+             <property name="minimumSize">
+              <size>
+               <width>100</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>应用配置</string>
+             </property>
+             <property name="toolTip">
+              <string>应用选中的配置方案</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRefreshAdapters">
+             <property name="minimumSize">
+              <size>
+               <width>100</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>刷新网卡</string>
+             </property>
+             <property name="toolTip">
+              <string>刷新系统网卡列表</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnViewCurrentIP">
+             <property name="minimumSize">
+              <size>
+               <width>100</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>查看当前IP</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_2">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxProfileDetail">
+          <property name="title">
+           <string>配置详情</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelAdapter">
+             <property name="text">
+              <string>网卡:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="comboAdapter">
+             <property name="minimumSize">
+              <size>
+               <width>250</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="labelIpMode">
+             <property name="text">
+              <string>IP模式:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QComboBox" name="comboIpMode">
+             <property name="minimumSize">
+              <size>
+               <width>120</width>
+               <height>0</height>
+              </size>
+             </property>
+             <item>
+              <property name="text">
+               <string>静态IP</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DHCP自动获取</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelIP">
+             <property name="text">
+              <string>IP地址:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEditIP">
+             <property name="placeholderText">
+              <string>例如: 192.168.1.100</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="labelSubnet">
+             <property name="text">
+              <string>子网掩码:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QLineEdit" name="lineEditSubnet">
+             <property name="placeholderText">
+              <string>例如: 255.255.255.0</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelGateway">
+             <property name="text">
+              <string>默认网关:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="lineEditGateway">
+             <property name="placeholderText">
+              <string>例如: 192.168.1.1</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="QLabel" name="labelDns1">
+             <property name="text">
+              <string>首选DNS:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="3">
+            <widget class="QLineEdit" name="lineEditDns1">
+             <property name="placeholderText">
+              <string>例如: 8.8.8.8</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelDns2">
+             <property name="text">
+              <string>备用DNS:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="lineEditDns2">
+             <property name="placeholderText">
+              <string>例如: 8.8.4.4</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="2">
+            <widget class="QLabel" name="labelMac">
+             <property name="text">
+              <string>MAC地址:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="3">
+            <layout class="QHBoxLayout" name="horizontalLayout_7">
+             <item>
+              <widget class="QLineEdit" name="lineEditMac">
+               <property name="placeholderText">
+                <string>例如: 00:1A:2B:3C:4D:5E</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkChangeMac">
+               <property name="text">
+                <string>修改MAC</string>
+               </property>
+               <property name="toolTip">
+                <string>勾选后将修改网卡MAC地址</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="4" column="0" colspan="4">
+            <layout class="QHBoxLayout" name="horizontalLayout_8">
+             <item>
+              <widget class="QPushButton" name="btnApplyManual">
+               <property name="minimumSize">
+                <size>
+                 <width>120</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>手动应用</string>
+               </property>
+               <property name="toolTip">
+                <string>按当前填写的参数应用配置</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnSetDHCP">
+               <property name="minimumSize">
+                <size>
+                 <width>120</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>设置DHCP</string>
+               </property>
+               <property name="toolTip">
+                <string>快速设置为DHCP自动获取</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnRestoreMac">
+               <property name="minimumSize">
+                <size>
+                 <width>120</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>恢复原始MAC</string>
+               </property>
+               <property name="toolTip">
+                <string>删除自定义MAC,恢复网卡原始MAC地址</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnEnableMacModify">
+               <property name="minimumSize">
+                <size>
+                 <width>130</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>启用MAC修改功能</string>
+               </property>
+               <property name="toolTip">
+                <string>为网卡添加MAC地址修改功能(某些网卡默认不支持)</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_3">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxConfigManage">
+          <property name="title">
+           <string>配置管理</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_9">
+           <item>
+            <widget class="QPushButton" name="btnSaveAsProfile">
+             <property name="text">
+              <string>保存为新方案</string>
+             </property>
+             <property name="toolTip">
+              <string>将当前配置保存为新的方案</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnUpdateProfile">
+             <property name="text">
+              <string>更新当前方案</string>
+             </property>
+             <property name="toolTip">
+              <string>更新当前选中方案的配置</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDeleteProfile">
+             <property name="text">
+              <string>删除方案</string>
+             </property>
+             <property name="toolTip">
+              <string>删除当前选中的配置方案</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnReloadConfig">
+             <property name="text">
+              <string>重新加载配置</string>
+             </property>
+             <property name="toolTip">
+              <string>从配置文件重新加载所有配置</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnOpenConfigFile">
+             <property name="text">
+              <string>打开配置文件</string>
+             </property>
+             <property name="toolTip">
+              <string>用文本编辑器打开配置文件</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_4">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxLog">
+          <property name="title">
+           <string>操作日志</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_11">
+           <item>
+            <widget class="QTextEdit" name="textEditNetworkLog">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+             <property name="placeholderText">
+              <string>操作日志将显示在这里...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelNetworkStatus">
+          <property name="text">
+           <string>就绪 - 请以管理员身份运行以修改网络配置</string>
+          </property>
          </widget>
         </item>
        </layout>

@@ -6,8 +6,14 @@
 #include <QNetworkReply>
 #include <QStandardItemModel>
 #include <QMenu>
+#include <QSettings>
+#include "ipquerymanager.h"
+#include "handlemanager.h"
+#include "dependencyanalyzer.h"
 
 class QEvent;
+class NetworkMacWidget;   // 前向声明
+class NetworkRepairWidget; // 前向声明
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -48,34 +54,58 @@ private slots:
     // IP查询相关
     void on_btnGetMyIP_clicked();
     void on_btnQueryIP_clicked();
-    void onMyIPReplyFinished(QNetworkReply *reply);
-    void onIPQueryReplyFinished(QNetworkReply *reply);
-    void onIPLocationReplyFinished(QNetworkReply *reply);
+    
+    // IPQueryManager 信号处理槽
+    void onIPInfoReady(const IPInfo &info);
+    void onRiskInfoReady(const IPInfo &info);
+    void onQueryError(const QString &error);
+    void onStatusUpdate(const QString &status);
+    
+    // API Key 配置
+    void on_btnConfigApiKey_clicked();
     
     // 依赖分析相关
     void on_btnBrowseBinary_clicked();
     void on_btnQueryDeps_clicked();
     void on_btnQuerySymbols_clicked();
+    
+    // HandleManager 信号处理槽
+    void onProcessFound(const ProcessInfo &info);
+    void onHandleSearchFinished(int foundCount, const QString &message);
+    void onHandleError(const QString &error);
+    
+    // DependencyAnalyzer 信号处理槽
+    void onDependenciesReady(const QList<DependencyInfo> &dependencies, 
+                            const QStringList &warnings, 
+                            bool isStatic);
+    void onSymbolsReady(const QList<SymbolInfo> &symbols, 
+                       int funcCount, 
+                       int dataCount,
+                       const QString &warning);
+    void onAnalysisError(const QString &error);
 
 private:
     Ui::MainWindow *ui;
-    QNetworkAccessManager *networkManager;
-    QNetworkAccessManager *ipQueryManager;
-    QNetworkAccessManager *locationManager;
+    
+    // 模块管理器
+    IPQueryManager *m_ipQueryManager;
+    HandleManager *m_handleManager;
+    DependencyAnalyzer *m_dependencyAnalyzer;
+    
+    // 网络与MAC模块（独立Widget）
+    NetworkMacWidget *m_networkMacWidget;
+    
+    // 网络修复模块
+    NetworkRepairWidget *m_networkRepairWidget;
+    
+    // 句柄查询相关
     QStandardItemModel *handleModel;
     
     // 辅助函数
-    QString getLocalIPAddresses();
-    void searchFileHandles(const QString &path);
-    void searchProcessFiles(const QString &processNameOrPid);
-    QString getProcessName(ProcessId processId);
-    bool isFileInUse(const QString &filePath, ProcessId processId);
-    bool killProcess(ProcessId processId);
-    QStringList getProcessModules(ProcessId processId);
-    
-    // 依赖分析辅助函数
-    void queryDependencies(const QString &filePath);
-    void querySymbols(const QString &filePath);
+    void loadApiKeys();
+    void saveApiKeys();
+    void setupNetworkMacTab();
+    void setupNetworkRepairTab();
 };
 #endif // MAINWINDOW_H
 
